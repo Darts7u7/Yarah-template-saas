@@ -35,8 +35,8 @@ YarahProyect is a modern, multitenant Next.js SaaS starter with authentication o
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/yarahproyect/yarahproyect
-cd yarahproyect
+git clone https://github.com/Darts7u7/Yarah-template-saas
+cd Yarah-template-saas
 ```
 
 ### 2. Install Dependencies

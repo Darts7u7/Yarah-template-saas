@@ -137,7 +137,7 @@ export const ContactSection = () => {
                                                 </FormLabel>
                                                 <FormControl>
                                                     <Input
-                                                        placeholder="Indie"
+                                                        placeholder="John"
                                                         {...field}
                                                     />
                                                 </FormControl>
@@ -153,7 +153,7 @@ export const ContactSection = () => {
                                                 <FormLabel>Last Name</FormLabel>
                                                 <FormControl>
                                                     <Input
-                                                        placeholder="CEO"
+                                                        placeholder="Doe"
                                                         {...field}
                                                     />
                                                 </FormControl>

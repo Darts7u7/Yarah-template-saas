@@ -41,12 +41,12 @@ El nombre aparece "a pelo" (no vía `site.name`) en estos sitios:
 | [`src/components/layout/sections/footer.tsx`](../src/components/layout/sections/footer.tsx) | `utm_source=...` del link de atribución | opcional |
 | [`README.md`](../README.md) | título, alt del logo, `cd <carpeta>`, `utm_campaign` | docs |
 
-**Cómo encontrarlos todos** (sustituye `indiesaas` por el nombre viejo real):
+**Cómo encontrarlos todos** (sustituye `OLDNAME` por el nombre viejo real):
 
 ```bash
 grep -rin --exclude-dir={node_modules,.next,.git} \
   --exclude="pnpm-lock.yaml" --exclude="package-lock.json" \
-  -E "indie[ -]?saas" .
+  -E "OLDNAME" .
 ```
 
 ⚠️ **Convención de mayúsculas:** usa el nombre tal cual (ej. `YarahProyect`) en
@@ -57,7 +57,7 @@ sitios visibles (`site.ts`, `hero.tsx`), pero **minúsculas** en identificadores
 
 Si quieres que el nombre sea coherente también en Docker/BD, renombra
 [`docker-compose.yml`](../docker-compose.yml) y las connection strings del `.env`.
-**Todos** los `indiesaas` de `docker-compose.yml` pasan a `yarahproyect`:
+**Todos** los `OLDNAME` de `docker-compose.yml` pasan a `yarahproyect`:
 project name, `container_name` (x2), `POSTGRES_DB`, healthcheck, `DATABASE_URL`,
 `MIGRATE_DATABASE_URL`, y los 3 volúmenes.
 
@@ -98,7 +98,7 @@ del project name, verifícalo con `docker volume ls`).
 
 ```bash
 curl -s http://localhost:3000/ | grep -c "YarahProyect"   # nombre en la landing
-grep -rin -E "indie[ -]?saas" src/                        # residuos en el código
+grep -rin -E "OLDNAME" src/                        # residuos en el código
 pnpm check-types && pnpm lint                              # nada roto
 ```
 

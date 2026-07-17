@@ -13,7 +13,7 @@ export const site = {
     // La navbar y el footer leen estos valores; cámbialos solo aquí.
     links: {
         twitter: "https://x.com/yarahproyect",
-        github: "https://github.com/yarahproyect/yarahproyect",
+        github: "https://github.com/Darts7u7/Yarah-template-saas",
         linkedin: "https://www.linkedin.com/company/yarahproyect"
     }
 } as const
