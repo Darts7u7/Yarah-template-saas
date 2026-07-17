@@ -1,0 +1,54 @@
+name: yarahproyect
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: yarahproyect-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: yarahproyect
+    ports:
+      - "5432:5432"
+    volumes:
+      - yarahproyect_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d yarahproyect"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: yarahproyect-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      # Dentro de la red de Docker la BD se resuelve por el nombre del servicio "db".
+      # Runtime como app_user (rol sin BYPASSRLS ni ownership -> RLS aplica de
+      # verdad); las migraciones como postgres (owner). El rol app_user lo crea
+      # la migracion 0002.
+      DATABASE_URL: postgresql://app_user:app_user@db:5432/yarahproyect
+      MIGRATE_DATABASE_URL: postgresql://postgres:postgres@db:5432/yarahproyect
+      WATCHPACK_POLLING: "true"
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app # hot-reload: el codigo del host se monta en el contenedor
+      - yarahproyect_node_modules:/app/node_modules # dependencias Linux propias del contenedor
+      - yarahproyect_next:/app/.next # cache de build separada de la del host
+    # Las dependencias ya vienen instaladas en la imagen (volumen node_modules
+    # se siembra desde ella). Si cambias package.json: docker compose build app
+    command: sh -c "pnpm drizzle-kit migrate && pnpm dev"
+
+volumes:
+  yarahproyect_pgdata:
+  yarahproyect_node_modules:
+  yarahproyect_next:

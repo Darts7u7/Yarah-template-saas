@@ -1,0 +1,7 @@
+# Configuracion de pnpm 10 (el campo "pnpm" de package.json ya no se lee)
+# Paquetes con binarios nativos autorizados a ejecutar sus scripts de build
+onlyBuiltDependencies:
+  - "@tailwindcss/oxide"
+  - "@biomejs/biome"
+  - esbuild
+  - sharp
